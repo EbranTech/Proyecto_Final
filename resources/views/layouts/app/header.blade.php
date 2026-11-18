@@ -13,6 +13,12 @@
                 <flux:navbar.item icon="layout-grid" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                     {{ __('Dashboard') }}
                 </flux:navbar.item>
+                @can('view-shifts')
+                    <flux:navbar.item icon="calendar-days" :href="route('schedules.index')" :current="request()->routeIs('schedules.index')">Horarios</flux:navbar.item>
+                @endcan
+                @can('view-reports')
+                    <flux:navbar.item icon="clipboard-document-list" :href="route('reports.page')" :current="request()->routeIs('reports.page')">Reportes</flux:navbar.item>
+                @endcan
             </flux:navbar>
 
             <flux:spacer />
@@ -39,6 +45,7 @@
                         :label="__('Documentation')"
                     />
                 </flux:tooltip>
+
             </flux:navbar>
 
             <x-desktop-user-menu />
@@ -56,6 +63,14 @@
                     <flux:sidebar.item icon="layout-grid" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard')  }}
                     </flux:sidebar.item>
+                    @can('view-shifts')
+                        <flux:sidebar.item icon="calendar-days" :href="route('schedules.index')" :current="request()->routeIs('schedules.index')">
+                            Horarios
+                        </flux:sidebar.item>
+                    @endcan
+                    @can('view-reports')
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('reports.page')" :current="request()->routeIs('reports.page')">Reportes</flux:sidebar.item>
+                    @endcan
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 

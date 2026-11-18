@@ -15,6 +15,14 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+                    @can('view-shifts')
+                        <flux:sidebar.item icon="calendar-days" :href="route('schedules.index')" :current="request()->routeIs('schedules.index')">
+                            Horarios
+                        </flux:sidebar.item>
+                    @endcan
+                    @can('view-reports')
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('reports.page')" :current="request()->routeIs('reports.page')">Reportes</flux:sidebar.item>
+                    @endcan
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
